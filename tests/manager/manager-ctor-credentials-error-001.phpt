@@ -1,5 +1,8 @@
 --TEST--
 MongoDB\Driver\Manager::__construct(): username and password cannot contain NUL characters
+--DESCRIPTION--
+Authentication spec prose test #1: Driver rejects a PLAIN authentication credential with NUL character
+https://github.com/mongodb/specifications/blob/master/source/auth/tests/README.md#1-driver-rejects-a-plain-authentication-credential-with-nul-character
 --FILE--
 <?php
 
