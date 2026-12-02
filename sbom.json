@@ -1,52 +1,52 @@
 {
   "components": [
     {
-      "bom-ref": "pkg:github/mongodb/libmongocrypt@1.12.0",
+      "bom-ref": "pkg:github/mongodb/libmongocrypt@1.21.3",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://github.com/mongodb/libmongocrypt/archive/refs/tags/1.12.0.tar.gz"
+          "url": "https://github.com/mongodb/libmongocrypt/archive/1.21.3.tar.gz"
         },
         {
           "type": "website",
-          "url": "https://github.com/mongodb/libmongocrypt/tree/1.12.0"
+          "url": "https://github.com/mongodb/libmongocrypt/tree/1.21.3"
         }
       ],
       "group": "mongodb",
       "name": "libmongocrypt",
-      "purl": "pkg:github/mongodb/libmongocrypt@1.12.0",
+      "purl": "pkg:github/mongodb/libmongocrypt@1.21.3",
       "type": "library",
-      "version": "1.12.0"
+      "version": "1.21.3"
     },
     {
-      "bom-ref": "pkg:github/mongodb/mongo-c-driver@1.30.17",
+      "bom-ref": "pkg:github/mongodb/mongo-c-driver@2.5.10",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.17.tar.gz"
+          "url": "https://github.com/mongodb/mongo-c-driver/archive/2.5.10.tar.gz"
         },
         {
           "type": "website",
-          "url": "https://github.com/mongodb/mongo-c-driver/tree/1.30.17"
+          "url": "https://github.com/mongodb/mongo-c-driver/tree/2.5.10"
         }
       ],
       "group": "mongodb",
       "name": "mongo-c-driver",
-      "purl": "pkg:github/mongodb/mongo-c-driver@1.30.17",
+      "purl": "pkg:github/mongodb/mongo-c-driver@2.5.10",
       "type": "library",
-      "version": "1.30.17"
+      "version": "2.5.10"
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mongodb/libmongocrypt@1.12.0"
+      "ref": "pkg:github/mongodb/libmongocrypt@1.21.3"
     },
     {
-      "ref": "pkg:github/mongodb/mongo-c-driver@1.30.17"
+      "ref": "pkg:github/mongodb/mongo-c-driver@2.5.10"
     }
   ],
   "metadata": {
-    "timestamp": "2026-11-25T13:27:50.000000+00:00",
+    "timestamp": "2026-12-02T16:44:19.000000+00:00",
     "tools": [
       {
         "externalReferences": [
@@ -89,8 +89,8 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:6d516be8-41dc-4aa1-8b08-5eab17dca46e",
-  "version": 21,
+  "serialNumber": "urn:uuid:383c46ed-0775-4c59-a063-8f33d8bfc820",
+  "version": 36,
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
