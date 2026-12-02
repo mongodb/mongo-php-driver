@@ -18,6 +18,7 @@
 #include "mongoc/mongoc.h"
 
 #include <php.h>
+#include <string.h>
 #include <ext/hash/php_hash.h>
 #include <ext/hash/php_hash_sha.h>
 #include <ext/standard/php_var.h>
@@ -205,12 +206,24 @@ static bool phongo_apply_options_to_uri(mongoc_uri_t* uri, bson_t* options)
 		}
 
 		if (!strcasecmp(key, "username")) {
+			const char* value;
+			uint32_t    len;
+
 			if (!BSON_ITER_HOLDS_UTF8(&iter)) {
 				PHONGO_URI_INVALID_TYPE(iter, "string");
 				return false;
 			}
 
-			if (!mongoc_uri_set_username(uri, bson_iter_utf8(&iter, NULL))) {
+			value = bson_iter_utf8(&iter, &len);
+
+			/* A NUL character would be silently truncated by the C string APIs
+			 * used to set credentials, so reject it before that happens. */
+			if (memchr(value, '\0', len)) {
+				phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Value for URI option \"%s\" cannot contain NUL characters.", key);
+				return false;
+			}
+
+			if (!mongoc_uri_set_username(uri, value)) {
 				phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Failed to parse \"%s\" URI option", key);
 				return false;
 			}
@@ -219,12 +232,24 @@ static bool phongo_apply_options_to_uri(mongoc_uri_t* uri, bson_t* options)
 		}
 
 		if (!strcasecmp(key, "password")) {
+			const char* value;
+			uint32_t    len;
+
 			if (!BSON_ITER_HOLDS_UTF8(&iter)) {
 				PHONGO_URI_INVALID_TYPE(iter, "string");
 				return false;
 			}
 
-			if (!mongoc_uri_set_password(uri, bson_iter_utf8(&iter, NULL))) {
+			value = bson_iter_utf8(&iter, &len);
+
+			/* A NUL character would be silently truncated by the C string APIs
+			 * used to set credentials, so reject it before that happens. */
+			if (memchr(value, '\0', len)) {
+				phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Value for URI option \"%s\" cannot contain NUL characters.", key);
+				return false;
+			}
+
+			if (!mongoc_uri_set_password(uri, value)) {
 				phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Failed to parse \"%s\" URI option", key);
 				return false;
 			}
