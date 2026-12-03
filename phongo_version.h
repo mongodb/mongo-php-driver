@@ -22,9 +22,9 @@
  * publishing a release. */
 
 /* clang-format off */
-#define PHP_MONGODB_VERSION "1.21.16dev"
+#define PHP_MONGODB_VERSION "1.21.17dev"
 #define PHP_MONGODB_STABILITY "devel"
-#define PHP_MONGODB_VERSION_DESC 1,21,16,0
+#define PHP_MONGODB_VERSION_DESC 1,21,17,0
 /* clang-format on */
 
 #endif /* PHONGO_VERSION_H */
