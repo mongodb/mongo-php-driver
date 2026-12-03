@@ -54,8 +54,7 @@ functions:
              export MONGODB_BINARIES="$MONGODB_BINARIES"
              export UPLOAD_BUCKET="$UPLOAD_BUCKET"
              export PROJECT_DIRECTORY="$PROJECT_DIRECTORY"
-          
-             export TMPDIR="$MONGO_ORCHESTRATION_HOME/db"
+
              export PATH="$MONGODB_BINARIES:$PATH"
              export PROJECT="${project}"
           
@@ -231,7 +230,6 @@ functions:
     - command: subprocess.exec
       params:
         binary: bash
-        background: true
         include_expansions_in_env:
           - SERVER_TYPE
           - OCSP_ALGORITHM
