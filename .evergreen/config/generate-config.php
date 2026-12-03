@@ -19,7 +19,6 @@ $supportedMongoDBVersions = [
     '6.0',
     '5.0',
     '4.4',
-    '4.2',
 ];
 
 $latestPhpVersion = max($phpVersions);
