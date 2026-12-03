@@ -33,7 +33,6 @@ jobs:
         os: [ "windows-2022" ]
         # Note: keep this in sync with the Windows matrix in tests.yml
         php-version:
-          - "8.1"
           - "8.2"
           - "8.3"
           - "8.4"

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: a86f5de0f86037e928a37f1b6c38593ce005b202 */
+ * Stub hash: 70a794ec25aa67ef4cd417e58807e42bb738e59a */
 
 static zend_class_entry *register_class_MongoDB_Driver_Monitoring_Subscriber(void)
 {

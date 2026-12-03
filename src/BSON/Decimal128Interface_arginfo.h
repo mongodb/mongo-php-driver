@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: fd63ec36126fe9b35fb30affbcd4a0861b5c85f8 */
+ * Stub hash: f4e0a82034eb68f4e3c2adbfed67b61daf25baeb */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_MongoDB_BSON_Decimal128Interface___toString, 0, 0, IS_STRING, 0)
 ZEND_END_ARG_INFO()

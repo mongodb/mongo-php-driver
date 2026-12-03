@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8e4d85c10a3ec545f3ca38591d74195d4732eac5 */
+ * Stub hash: 72a9fc6aa4a4d5e85e7e5cc78ad24e19fc77c1ec */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_MongoDB_Driver_Exception_BulkWriteCommandException_getErrorReply, 0, 0, MongoDB\\BSON\\Document, 1)
 ZEND_END_ARG_INFO()
