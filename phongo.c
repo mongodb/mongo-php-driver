@@ -208,6 +208,35 @@ static HashTable* phongo_std_get_gc(zend_object* object, zval** table, int* n)
 	return zend_std_get_gc(object, table, n);
 }
 
+/*
+ * Remove this handler when support for PHP 8.x is dropped. Starting with
+ * PHP 9.0, creating dynamic properties on these objects will throw an Error.
+ */
+static void phongo_std_unset_property(zend_object* object, zend_string* name, void** cache_slot)
+{
+	HashTable* properties = object->properties;
+
+	/* Only consider discarding the standard table when removing its last
+	 * property from an object that exposes synthetic properties to foreach. */
+	if (!properties || object->handlers->get_properties == zend_std_get_properties || object->ce->get_iterator ||
+		object->ce->default_properties_count != 0 || zend_hash_num_elements(properties) != 1 || !zend_hash_exists(properties, name)) {
+		zend_std_unset_property(object, name, cache_slot);
+		return;
+	}
+
+	/* The removed value's destructor can release the object or change its properties. */
+	GC_ADDREF(object);
+	zend_std_unset_property(object, name, cache_slot);
+	properties = object->properties;
+
+	if (properties && zend_hash_num_elements(properties) == 0) {
+		object->properties = NULL;
+		zend_array_release(properties);
+	}
+
+	OBJ_RELEASE(object);
+}
+
 PHP_MINIT_FUNCTION(mongodb) /* {{{ */
 {
 	/* libmongoc cannot be reinitialized after mongoc_cleanup(). This should not
@@ -259,7 +288,8 @@ PHP_MINIT_FUNCTION(mongodb) /* {{{ */
 	 * result is a cache that must not be exposed to the GC (PHPC-1598),
 	 * and does not materialize object->properties, which would make foreach
 	 * iteration inconsistent before and after a GC run (PHPC-2505). */
-	phongo_std_object_handlers.get_gc = phongo_std_get_gc;
+	phongo_std_object_handlers.get_gc         = phongo_std_get_gc;
+	phongo_std_object_handlers.unset_property = phongo_std_unset_property;
 
 	/* Initialize zend_class_entry dependencies.
 	 *
