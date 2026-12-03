@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\Binary can be cloned (PHP >= 8.2)
+MongoDB\BSON\Binary can be cloned
 --FILE--
 <?php
 

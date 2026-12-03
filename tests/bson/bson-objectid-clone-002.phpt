@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\ObjectId can be cloned (PHP >= 8.2)
+MongoDB\BSON\ObjectId can be cloned
 --FILE--
 <?php
 

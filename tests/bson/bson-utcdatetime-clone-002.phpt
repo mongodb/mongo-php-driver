@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\UTCDateTime can be cloned (PHP >= 8.2)
+MongoDB\BSON\UTCDateTime can be cloned
 --FILE--
 <?php
 

@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\Symbol can be cloned (PHP >= 8.2)
+MongoDB\BSON\Symbol can be cloned
 --FILE--
 <?php
 

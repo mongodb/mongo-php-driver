@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\Decimal128 can be cloned (PHP >= 8.2)
+MongoDB\BSON\Decimal128 can be cloned
 --FILE--
 <?php
 

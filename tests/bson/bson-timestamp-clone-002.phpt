@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\Timestamp can be cloned (PHP >= 8.2)
+MongoDB\BSON\Timestamp can be cloned
 --FILE--
 <?php
 

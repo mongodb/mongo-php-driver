@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\MaxKey can be cloned (PHP >= 8.2)
+MongoDB\BSON\MaxKey can be cloned
 --FILE--
 <?php
 

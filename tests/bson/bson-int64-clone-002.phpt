@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\Int64 can be cloned (PHP >= 8.2)
+MongoDB\BSON\Int64 can be cloned
 --SKIPIF--
 <?php require __DIR__ . "/../utils/basic-skipif.inc"; ?>
 <?php if (4 !== PHP_INT_SIZE) { die('skip Only for 32-bit platform'); } ?>

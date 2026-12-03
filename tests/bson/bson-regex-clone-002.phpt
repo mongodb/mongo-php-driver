@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\Regex can be cloned (PHP >= 8.2)
+MongoDB\BSON\Regex can be cloned
 --FILE--
 <?php
 

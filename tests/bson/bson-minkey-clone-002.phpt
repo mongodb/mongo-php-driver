@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\MinKey can be cloned (PHP >= 8.2)
+MongoDB\BSON\MinKey can be cloned
 --FILE--
 <?php
 

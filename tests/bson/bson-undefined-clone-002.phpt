@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\Undefined can be cloned (PHP >= 8.2)
+MongoDB\BSON\Undefined can be cloned
 --FILE--
 <?php
 

@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\BSON\DBPointer can be cloned (PHP >= 8.2)
+MongoDB\BSON\DBPointer can be cloned
 --FILE--
 <?php
 
