@@ -13,6 +13,10 @@ on:
 env:
   PHP_VERSION: "8.2"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check-arginfo:
     name: "Check generated arginfo files"

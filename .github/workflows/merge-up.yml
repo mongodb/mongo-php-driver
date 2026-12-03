@@ -32,3 +32,23 @@ jobs:
           ignoredBranches: ${{ vars.IGNORED_MERGE_UP_BRANCHES }}
           labels: merge-up
           enableAutoMerge: true
+
+      - name: Add merge commit to merge-up branch
+        if: ${{ steps.create-pull-request.outputs.pullRequestUrl != '' }}
+        env:
+          BRANCH: ${{ steps.create-pull-request.outputs.branchName }}
+          PR_URL: ${{ steps.create-pull-request.outputs.pullRequestUrl }}
+          SOURCE: ${{ github.ref_name }}
+        run: |
+          BASE=$(gh pr view "$PR_URL" --json baseRefName --jq .baseRefName)
+          git config user.name "MongoDB PHP Bot"
+          git config user.email "162451593+mongodb-php-bot@users.noreply.github.com"
+          git fetch origin "$BASE" "$BRANCH"
+          # First parent is the target branch, like a manual merge-up.
+          git switch --detach "origin/$BASE"
+          if git merge --no-ff --no-edit -m "Merge $SOURCE into $BASE" "origin/$BRANCH"; then
+            git push origin "HEAD:refs/heads/$BRANCH"
+          else
+            git merge --abort
+            echo "::notice::Merge conflicts between $SOURCE and $BASE, resolve them manually in $PR_URL"
+          fi

@@ -13,6 +13,10 @@ on:
 env:
   PHP_VERSION: "8.1"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   coding-standards:
     name: "Coding Standards"
