@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: e7e08a9c8203cc7ea8c5669442dbe0bc0607eee6 */
+ * Stub hash: 0303de83d8dfdfce41c3093d5ca4c9db1dcfb831 */
 
 static zend_class_entry *register_class_MongoDB_BSON_MaxKeyInterface(void)
 {

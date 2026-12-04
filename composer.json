@@ -11,7 +11,7 @@
     { "name": "Jérôme Tamarelle", "email": "jerome.tamarelle@mongodb.com" }
   ],
   "require": {
-    "php": ">=8.1,<9",
+    "php": ">=8.2,<9",
     "ext-date": "*",
     "ext-json": "*"
   },

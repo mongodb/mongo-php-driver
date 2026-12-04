@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: bb19c587cfdda8bcc988184a2ae6256ffcdfbcd0 */
+ * Stub hash: 87d73ab02141e5ae90b9a20ea6bae0e98eb780ae */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_MongoDB_Driver_Server___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
