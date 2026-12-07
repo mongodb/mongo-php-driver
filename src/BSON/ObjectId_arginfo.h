@@ -1,8 +1,12 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5bc1b2f8b2e74b9e465e116d8fe0428fbe27ea55 */
+ * Stub hash: 77ed8f288928abc52db966802dcd523f5ad8b084 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_MongoDB_BSON_ObjectId___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, id, IS_STRING, 1, "null")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_MongoDB_BSON_ObjectId_createFromTimestamp, 0, 1, MongoDB\\BSON\\ObjectId, 0)
+	ZEND_ARG_OBJ_TYPE_MASK(0, timestamp, DateTimeInterface, MAY_BE_LONG, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_MongoDB_BSON_ObjectId_getTimestamp, 0, 0, IS_LONG, 0)
@@ -26,6 +30,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_MongoDB_BSON_ObjectId_json
 ZEND_END_ARG_INFO()
 
 static ZEND_METHOD(MongoDB_BSON_ObjectId, __construct);
+static ZEND_METHOD(MongoDB_BSON_ObjectId, createFromTimestamp);
 static ZEND_METHOD(MongoDB_BSON_ObjectId, getTimestamp);
 static ZEND_METHOD(MongoDB_BSON_ObjectId, __toString);
 static ZEND_METHOD(MongoDB_BSON_ObjectId, __set_state);
@@ -35,6 +40,7 @@ static ZEND_METHOD(MongoDB_BSON_ObjectId, jsonSerialize);
 
 static const zend_function_entry class_MongoDB_BSON_ObjectId_methods[] = {
 	ZEND_ME(MongoDB_BSON_ObjectId, __construct, arginfo_class_MongoDB_BSON_ObjectId___construct, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
+	ZEND_ME(MongoDB_BSON_ObjectId, createFromTimestamp, arginfo_class_MongoDB_BSON_ObjectId_createFromTimestamp, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC|ZEND_ACC_FINAL)
 	ZEND_ME(MongoDB_BSON_ObjectId, getTimestamp, arginfo_class_MongoDB_BSON_ObjectId_getTimestamp, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
 	ZEND_ME(MongoDB_BSON_ObjectId, __toString, arginfo_class_MongoDB_BSON_ObjectId___toString, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
 	ZEND_ME(MongoDB_BSON_ObjectId, __set_state, arginfo_class_MongoDB_BSON_ObjectId___set_state, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC|ZEND_ACC_FINAL)

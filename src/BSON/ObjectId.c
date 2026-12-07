@@ -17,6 +17,7 @@
 #include "bson/bson.h"
 
 #include <php.h>
+#include <ext/date/php_date.h>
 #include <Zend/zend_interfaces.h>
 
 #include "phongo.h"
@@ -59,6 +60,53 @@ static bool phongo_objectid_init_from_hex_string(phongo_objectid_t* intern, cons
 	phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Error parsing ObjectId string: %s", hex);
 
 	return false;
+}
+
+/* Initialize the object from a Unix timestamp or DateTimeInterface object and
+ * return whether it was successful. An exception will be thrown on error. The
+ * remaining eight bytes are zero-filled, which makes the value suitable as a
+ * range query boundary, but not as an identifier for a new document. */
+static bool phongo_objectid_init_from_timestamp(phongo_objectid_t* intern, zval* timestamp)
+{
+	char      hex[PHONGO_OID_SIZE];
+	zend_long seconds;
+
+	switch (Z_TYPE_P(timestamp)) {
+		case IS_OBJECT:
+			if (!instanceof_function(Z_OBJCE_P(timestamp), php_date_get_interface_ce())) {
+				zend_argument_type_error(1, "must be of type int|%s, %s given", ZSTR_VAL(php_date_get_interface_ce()->name), zend_zval_type_name(timestamp));
+				return false;
+			}
+
+			php_date_obj* datetime_obj = php_date_obj_from_obj(Z_OBJ_P(timestamp));
+
+			/* A DateTimeInterface subclass whose constructor does not call the parent
+			 * constructor has no time value. */
+			if (!datetime_obj->time) {
+				phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "The %s object has not been correctly initialized by its constructor", ZSTR_VAL(Z_OBJCE_P(timestamp)->name));
+				return false;
+			}
+
+			seconds = datetime_obj->time->sse;
+			break;
+
+		case IS_LONG:
+			seconds = Z_LVAL_P(timestamp);
+			break;
+
+		default:
+			zend_argument_type_error(1, "must be of type int|%s, %s given", ZSTR_VAL(php_date_get_interface_ce()->name), zend_zval_type_name(timestamp));
+			return false;
+	}
+
+	if (seconds < 0 || (uint64_t) seconds > UINT32_MAX) {
+		phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Expected timestamp to be between 0 and %" PRIu32 ", " ZEND_LONG_FMT " given", UINT32_MAX, seconds);
+		return false;
+	}
+
+	snprintf(hex, sizeof(hex), "%08x0000000000000000", (uint32_t) seconds);
+
+	return phongo_objectid_init_from_hex_string(intern, hex, PHONGO_OID_LEN);
 }
 
 /* Initialize the object from a HashTable and return whether it was successful.
@@ -117,6 +165,28 @@ static PHP_METHOD(MongoDB_BSON_ObjectId, __construct)
 	} else {
 		phongo_objectid_init(intern);
 	}
+}
+
+/* Constructs a new BSON ObjectId from a Unix timestamp or DateTimeInterface
+ * object, for use as a range query boundary. The remaining eight bytes are
+ * zero-filled. */
+static PHP_METHOD(MongoDB_BSON_ObjectId, createFromTimestamp)
+{
+	zval  zv;
+	zval* timestamp;
+
+	PHONGO_PARSE_PARAMETERS_START(1, 1)
+	Z_PARAM_ZVAL(timestamp)
+	PHONGO_PARSE_PARAMETERS_END();
+
+	PHONGO_INTERN_INIT_EX(objectid, &zv);
+
+	if (!phongo_objectid_init_from_timestamp(intern, timestamp)) {
+		zval_ptr_dtor(&zv);
+		return;
+	}
+
+	RETURN_ZVAL(&zv, 1, 1);
 }
 
 static PHP_METHOD(MongoDB_BSON_ObjectId, getTimestamp)
