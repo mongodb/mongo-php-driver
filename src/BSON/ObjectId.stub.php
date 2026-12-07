@@ -11,7 +11,7 @@ final class ObjectId implements ObjectIdInterface, \JsonSerializable, Type, \Str
 {
     final public function __construct(?string $id = null) {}
 
-    final public static function createFromTimestamp(int|\DateTimeInterface $timestamp): ObjectId {}
+    final public static function createFromTimestamp(int|\DateTimeInterface|UTCDateTime $timestamp): ObjectId {}
 
     final public function getTimestamp(): int {}
 
