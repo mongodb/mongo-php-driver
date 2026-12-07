@@ -22,6 +22,10 @@ echo throws(function() {
 }, TypeError::class), "\n";
 
 echo throws(function() {
+    MongoDB\BSON\ObjectId::createFromTimestamp(new MongoDB\BSON\UTCDateTime(1704067200000));
+}, TypeError::class), "\n";
+
+echo throws(function() {
     MongoDB\BSON\ObjectId::createFromTimestamp(new DateTimeImmutable('1900-01-01T00:00:00+00:00'));
 }, MongoDB\Driver\Exception\InvalidArgumentException::class), "\n";
 
@@ -36,6 +40,8 @@ OK: Got TypeError
 %AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface, string given
 OK: Got TypeError
 %AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface, stdClass given
+OK: Got TypeError
+%AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface, MongoDB\BSON\UTCDateTime given
 OK: Got MongoDB\Driver\Exception\InvalidArgumentException
 Expected timestamp to be between 0 and 4294967295, -2208988800 given
 ===DONE===
