@@ -7,7 +7,6 @@ $phpVersions = [
     '8.4',
     '8.3',
     '8.2',
-    '8.1',
 ];
 
 // Supported MongoDB versions. Add new versions after "rapid"
@@ -19,7 +18,6 @@ $supportedMongoDBVersions = [
     '6.0',
     '5.0',
     '4.4',
-    '4.2',
 ];
 
 $latestPhpVersion = max($phpVersions);

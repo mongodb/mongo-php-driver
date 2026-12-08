@@ -1,5 +1,5 @@
 --TEST--
-PHPC-1839: Referenced, local, interned string in typeMap (PHP >= 8.1)
+PHPC-1839: Referenced, local, interned string in typeMap
 --FILE--
 <?php
 require_once __DIR__ . "/../utils/basic.inc";

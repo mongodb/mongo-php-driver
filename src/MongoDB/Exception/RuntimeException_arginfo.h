@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d1165a1dc3d202bd1f29d0b5ffdc336e4faf65d6 */
+ * Stub hash: c8637c2bf5f6e0f22913daee05e3e33d0ff08321 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_MongoDB_Driver_Exception_RuntimeException_hasErrorLabel, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, errorLabel, IS_STRING, 0)

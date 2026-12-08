@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5bf645c9a3fc1bccb4d6a6cfa8e5f3e4956a9835 */
+ * Stub hash: 3be736569debd77bf2a40f2f69f6efff7c360637 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_MongoDB_BSON_Javascript___construct, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO(0, code, IS_STRING, 0)

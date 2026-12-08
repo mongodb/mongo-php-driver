@@ -76,7 +76,7 @@ necessary to build a fully-functional MongoDB driver.
  <dependencies>
   <required>
    <php>
-    <min>8.1.0</min>
+    <min>8.2.0</min>
     <max>8.6.99</max>
    </php>
    <pearinstaller>

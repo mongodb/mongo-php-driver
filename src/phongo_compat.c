@@ -39,19 +39,3 @@ zend_bool phongo_zend_hash_apply_protection_end(zend_array* ht)
 	}
 	return 1;
 }
-
-#if PHP_VERSION_ID < 80200
-const char* zend_get_object_type_case(const zend_class_entry* ce, zend_bool upper_case)
-{
-	if (ce->ce_flags & ZEND_ACC_TRAIT) {
-		return upper_case ? "Trait" : "trait";
-	}
-	if (ce->ce_flags & ZEND_ACC_INTERFACE) {
-		return upper_case ? "Interface" : "interface";
-	}
-	if (ce->ce_flags & ZEND_ACC_ENUM) {
-		return upper_case ? "Enum" : "enum";
-	}
-	return upper_case ? "Class" : "class";
-}
-#endif /* PHP_VERSION_ID < 80200 */

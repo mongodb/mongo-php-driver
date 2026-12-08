@@ -22,7 +22,6 @@ jobs:
         os:
           - "ubuntu-22.04"
         php-version:
-          - "8.1"
           - "8.2"
           - "8.3"
           - "8.4"
@@ -33,19 +32,19 @@ jobs:
           - "server"
         include:
           - os: "ubuntu-24.04"
-            php-version: "8.1"
+            php-version: "8.2"
             mongodb-version: "8.2"
             topology: "replica_set"
           - os: "ubuntu-24.04"
-            php-version: "8.1"
+            php-version: "8.2"
             mongodb-version: "8.2"
             topology: "sharded_cluster"
           - os: "ubuntu-22.04"
-            php-version: "8.1"
+            php-version: "8.2"
             mongodb-version: "6.0"
             topology: "replica_set"
           - os: "ubuntu-22.04"
-            php-version: "8.1"
+            php-version: "8.2"
             mongodb-version: "6.0"
             topology: "sharded_cluster"
           - os: "ubuntu-24.04"
@@ -150,7 +149,6 @@ jobs:
         os: [ "windows-2022" ]
         # Note: keep this in sync with the Windows matrix in build-windows-package.yml
         php-version:
-          - "8.1"
           - "8.2"
           - "8.3"
           - "8.4"
@@ -190,7 +188,7 @@ jobs:
       # Note: omit the patch version so apt prefix-matches any 1.x.y patch release
       LIBMONGOCRYPT_VERSION: "1.21"
       # Note: include the patch version when referring to a libmongoc release tarball
-      LIBMONGOC_VERSION: "2.5.10"
+      LIBMONGOC_VERSION: "2.6.0"
       SERVER_VERSION: "8.0"
 
     steps:
