@@ -29,6 +29,15 @@ echo throws(function() {
     MongoDB\BSON\ObjectId::createFromTimestamp(new DateTimeImmutable('1900-01-01T00:00:00+00:00'));
 }, MongoDB\Driver\Exception\InvalidArgumentException::class), "\n";
 
+/* Dates before the epoch round to a negative seconds value, which is rejected */
+echo throws(function() {
+    MongoDB\BSON\ObjectId::createFromTimestamp(new DateTimeImmutable('1969-12-31T23:59:59+00:00'));
+}, MongoDB\Driver\Exception\InvalidArgumentException::class), "\n";
+
+echo throws(function() {
+    MongoDB\BSON\ObjectId::createFromTimestamp(new DateTimeImmutable('1969-12-31T23:59:59.500+00:00'));
+}, MongoDB\Driver\Exception\InvalidArgumentException::class), "\n";
+
 ?>
 ===DONE===
 --EXPECTF--
@@ -44,4 +53,8 @@ OK: Got MongoDB\Driver\Exception\InvalidArgumentException
 Expected timestamp to be between 0 and 4294967295, -1 given
 OK: Got MongoDB\Driver\Exception\InvalidArgumentException
 Expected timestamp to be between 0 and 4294967295, -2208988800 given
+OK: Got MongoDB\Driver\Exception\InvalidArgumentException
+Expected timestamp to be between 0 and 4294967295, -1 given
+OK: Got MongoDB\Driver\Exception\InvalidArgumentException
+Expected timestamp to be between 0 and 4294967295, -1 given
 ===DONE===
