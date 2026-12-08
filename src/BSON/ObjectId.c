@@ -69,8 +69,8 @@ static bool phongo_objectid_init_from_hex_string(phongo_objectid_t* intern, cons
  * a new document. */
 static bool phongo_objectid_init_from_timestamp(phongo_objectid_t* intern, zval* timestamp)
 {
-	char      hex[PHONGO_OID_SIZE];
-	zend_long seconds;
+	char    hex[PHONGO_OID_SIZE];
+	int64_t seconds;
 
 	switch (Z_TYPE_P(timestamp)) {
 		case IS_OBJECT:
@@ -84,13 +84,18 @@ static bool phongo_objectid_init_from_timestamp(phongo_objectid_t* intern, zval*
 					return false;
 				}
 
-				seconds = datetime_obj->time->sse;
+				seconds = (int64_t) datetime_obj->time->sse;
 			} else if (instanceof_function(Z_OBJCE_P(timestamp), phongo_utcdatetime_ce)) {
 				int64_t milliseconds = Z_UTCDATETIME_OBJ_P(timestamp)->milliseconds;
 
 				/* Round toward negative infinity so that pre-epoch values are
-				 * rejected by the range check below. */
-				seconds = milliseconds >= 0 ? milliseconds / 1000 : (milliseconds - 999) / 1000;
+				 * rejected by the range check below. Compute the quotient and
+				 * remainder separately to avoid underflow for INT64_MIN. */
+				seconds = milliseconds / 1000;
+
+				if (milliseconds % 1000 != 0 && milliseconds < 0) {
+					seconds--;
+				}
 			} else {
 				zend_argument_type_error(1, "must be of type int|%s|%s, %s given", ZSTR_VAL(php_date_get_interface_ce()->name), ZSTR_VAL(phongo_utcdatetime_ce->name), zend_zval_type_name(timestamp));
 				return false;
@@ -107,7 +112,7 @@ static bool phongo_objectid_init_from_timestamp(phongo_objectid_t* intern, zval*
 	}
 
 	if (seconds < 0 || (uint64_t) seconds > UINT32_MAX) {
-		phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Expected timestamp to be between 0 and %" PRIu32 ", " ZEND_LONG_FMT " given", UINT32_MAX, seconds);
+		phongo_throw_exception(PHONGO_ERROR_INVALID_ARGUMENT, "Expected timestamp to be between 0 and %" PRIu32 ", %" PRId64 " given", UINT32_MAX, seconds);
 		return false;
 	}
 
