@@ -20,7 +20,9 @@ on:
 jobs:
   build:
     name: "Build DLL"
-    runs-on: ${{ matrix.os }}
+    # PHP 8.6 is built with the Visual Studio 2026 toolset, which is only
+    # available on the windows-2025-vs2026 runner image.
+    runs-on: ${{ matrix.php-version == '8.6' && 'windows-2025-vs2026' || matrix.os }}
     defaults:
       run:
         shell: cmd
@@ -36,7 +38,7 @@ jobs:
           - "8.3"
           - "8.4"
           - "8.5"
-        arch: [ x64, x86 ]
+          - "8.6"
         ts: [ ts, nts ]
 
     steps:
@@ -50,7 +52,6 @@ jobs:
         uses: ./.github/actions/windows/build
         with:
           php-version: ${{ matrix.php-version }}
-          arch: ${{ matrix.arch }}
           ts: ${{ matrix.ts }}
           run-tests: false
 
