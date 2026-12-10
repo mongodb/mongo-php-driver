@@ -13,6 +13,19 @@ echo throws(function() {
     MongoDB\BSON\ObjectId::createFromTimestamp('1704067200');
 }, TypeError::class), "\n";
 
+/* Non-finite floats are not in the accepted input types */
+echo throws(function() {
+    MongoDB\BSON\ObjectId::createFromTimestamp(NAN);
+}, TypeError::class), "\n";
+
+echo throws(function() {
+    MongoDB\BSON\ObjectId::createFromTimestamp(INF);
+}, TypeError::class), "\n";
+
+echo throws(function() {
+    MongoDB\BSON\ObjectId::createFromTimestamp(-INF);
+}, TypeError::class), "\n";
+
 echo throws(function() {
     MongoDB\BSON\ObjectId::createFromTimestamp(new stdClass());
 }, TypeError::class), "\n";
@@ -41,6 +54,12 @@ OK: Got MongoDB\Driver\Exception\InvalidArgumentException
 Expected timestamp to be between 0 and 4294967295, -1 given
 OK: Got TypeError
 %AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface|MongoDB\BSON\UTCDateTime, string given
+OK: Got TypeError
+%AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface|MongoDB\BSON\UTCDateTime, float given
+OK: Got TypeError
+%AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface|MongoDB\BSON\UTCDateTime, float given
+OK: Got TypeError
+%AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface|MongoDB\BSON\UTCDateTime, float given
 OK: Got TypeError
 %AMongoDB\BSON\ObjectId::createFromTimestamp(): Argument #1 ($timestamp) must be of type int|DateTimeInterface|MongoDB\BSON\UTCDateTime, stdClass given
 OK: Got MongoDB\Driver\Exception\InvalidArgumentException
