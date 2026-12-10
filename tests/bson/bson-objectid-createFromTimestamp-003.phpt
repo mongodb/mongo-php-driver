@@ -5,6 +5,7 @@ MongoDB\BSON\ObjectId::createFromTimestamp with DateTimeInterface objects
 --FILE--
 <?php
 
+// Spec test 7: https://github.com/GromNaN/mongodb-specifications/blob/drivers-3768-objectid-timestamp-factory/source/bson-objectid/tests/README.md#7-truncation-of-sub-second-precision
 $objectid = MongoDB\BSON\ObjectId::createFromTimestamp(new DateTimeImmutable('2024-01-01T00:00:00+00:00'));
 
 echo $objectid, "\n";
