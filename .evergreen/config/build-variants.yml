@@ -21,7 +21,7 @@ buildvariants:
   - name: test-pecl-rhel8
     display_name: "Test: PECL package (RHEL 8)"
     tags: ["pecl", "x64", "pr", "tag"]
-    run_on: rhel80-small
+    run_on: rhel8-latest-small
     expansions:
       PHP_VERSION: "8.3"
     tasks:
@@ -49,13 +49,13 @@ buildvariants:
   - name: build-rhel8-arm64
     display_name: "Build: RHEL 8 ARM64"
     tags: ["build", "rhel", "arm64", "tag"]
-    run_on: rhel82-arm64
+    run_on: rhel8-arm64-latest-large
     tasks:
       - name: "build-all-php"
   - name: build-rhel8
     display_name: "Build: RHEL 8 x64"
     tags: ["build", "rhel", "x64", "pr", "tag"]
-    run_on: rhel80-small
+    run_on: rhel8-latest-small
     tasks:
       - name: "build-all-php"
 
