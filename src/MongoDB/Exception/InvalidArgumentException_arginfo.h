@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 83e36c8ba8811dea91d9fde0e5673916c8027b66 */
+ * Stub hash: 316c38ce6ebd646f3b679ee1eb82314c69f1a734 */
 
 static zend_class_entry *register_class_MongoDB_Driver_Exception_InvalidArgumentException(zend_class_entry *class_entry_InvalidArgumentException, zend_class_entry *class_entry_MongoDB_Driver_Exception_Exception)
 {

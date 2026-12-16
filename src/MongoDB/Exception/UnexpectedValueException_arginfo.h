@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f2934f2b5cb4d9407b5bbbf59698a7411c908863 */
+ * Stub hash: 47891cd68f554eb350218c715a828d77040a121a */
 
 static zend_class_entry *register_class_MongoDB_Driver_Exception_UnexpectedValueException(zend_class_entry *class_entry_UnexpectedValueException, zend_class_entry *class_entry_MongoDB_Driver_Exception_Exception)
 {

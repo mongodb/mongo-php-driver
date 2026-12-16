@@ -1,10 +1,5 @@
 <?php
 
-if (PHP_VERSION_ID < 80000) {
-    echo 'This script requires PHP 8.0 or higher';
-    exit(1);
-}
-
 $filename = __DIR__ . '/functionmap.php';
 (new FunctionMapGenerator)->createFunctionMap($filename);
 printf("Created call map in %s\n", $filename);

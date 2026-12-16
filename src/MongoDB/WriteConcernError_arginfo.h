@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f215bf4fccd5214875964d0f557ff2e923b61812 */
+ * Stub hash: 26c0f3fc1cb4d3367fdddc4e2b37151cf7d71f29 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_MongoDB_Driver_WriteConcernError___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()

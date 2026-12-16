@@ -53,8 +53,10 @@ function get_files() {
         "src/contrib/*.{c,h}",
 
         "src/libmongoc/src/common/src/*.{c,h,h.in}",
-        // Note: src/libmongoc/src/common/src/mlib/ does not contain source files (as of libmongoc 2.0.1)
+        // mlib contains headers and template headers, but no C sources
         "src/libmongoc/src/common/src/mlib/*.h",
+        "src/libmongoc/src/common/src/mlib/*.th",
+        "src/libmongoc/src/common/src/mlib/*/*.h",
         "src/libmongoc/src/kms-message/src/*.{c,h}",
         "src/libmongoc/src/kms-message/src/kms_message/*.{c,h}",
         "src/libmongoc/src/libbson/src/bson/*.{c,h,h.in}",
@@ -70,7 +72,7 @@ function get_files() {
         "src/libmongocrypt-compat/mongocrypt/*.{c,h}",
         "src/libmongocrypt/src/*.{c,h,h.in}",
         "src/libmongocrypt/src/crypto/*.{c,h}",
-        // Note: src/libmongocrypt/src/mc-mlib/ does not contain source files (as of libmongocrypt 1.14.0)
+        // mc-mlib contains headers only, no sources compiled by the driver
         "src/libmongocrypt/src/mc-mlib/*.h",
         "src/libmongocrypt/src/os_posix/*.{c,h}",
         "src/libmongocrypt/src/os_win/*.{c,h}",
@@ -111,7 +113,7 @@ function get_files() {
     unset($files['src/libmongoc/src/libmongoc/src/mongoc/mongoc-config.h']);
     unset($files['src/libmongoc/src/libmongoc/src/mongoc/mongoc-config-private.h']);
     unset($files['src/libmongoc/src/libmongoc/src/mongoc/mongoc-version.h']);
-    unset($files['src/libmongoc/src/zlib-1.3.1/zconf.h']);
+    unset($files['src/libmongoc/src/zlib-1.3.2/zconf.h']);
     unset($files['src/libmongocrypt/src/mongocrypt-config.h']);
 
     ksort($files);

@@ -11,7 +11,7 @@ require_once __DIR__ . '/basic.inc';
 require_once __DIR__ . '/tools.php';
 
 /**
- * Disables SKIPIF caching (PHP 8.1+).
+ * Disables SKIPIF caching.
  */
 function disable_skipif_caching()
 {

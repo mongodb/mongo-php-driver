@@ -1,5 +1,5 @@
 --TEST--
-MongoDB\Driver\Manager does not support serialization (PHP >= 8.1)
+MongoDB\Driver\Manager does not support serialization
 --FILE--
 <?php
  
