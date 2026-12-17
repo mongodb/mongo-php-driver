@@ -15,7 +15,8 @@ $vars = [
     'PHP_MONGODB_MONGOCRYPT_OS_WIN_SOURCES' => 'src/libmongocrypt/src/os_win',
     'PHP_MONGODB_MONGOCRYPT_UNICODE_SOURCES' => 'src/libmongocrypt/src/unicode',
     'PHP_MONGODB_MONGOCRYPT_KMS_MESSAGE_SOURCES' => 'src/libmongocrypt/kms-message/src',
-    // mc-mlib contains no C sources compiled by the driver, so it is not listed
+    // mc-mlib contains headers and colocated unit test files (*.test.c) that
+    // are not compiled by the driver, so it is not listed
 ];
 
 $patterns = [];
