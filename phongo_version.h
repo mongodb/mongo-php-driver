@@ -22,8 +22,8 @@
  * publishing a release. */
 
 /* clang-format off */
-#define PHP_MONGODB_VERSION "2.5.11dev"
-#define PHP_MONGODB_STABILITY "devel"
+#define PHP_MONGODB_VERSION "2.5.11"
+#define PHP_MONGODB_STABILITY "stable"
 #define PHP_MONGODB_VERSION_DESC 2,5,11,0
 /* clang-format on */
 
