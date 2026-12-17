@@ -31,6 +31,13 @@ foreach ($vars as $var => $path) {
         $files = [];
     }
 
+    // Co-located unit test files may live alongside library sources in the
+    // submodules, so exclude them to avoid compiling test code into the
+    // extension.
+    $files = array_filter($files, static function (string $file): bool {
+        return !str_ends_with($file, '.test.c');
+    });
+
     // Keep only the file names (drop the directory prefix) and sort them.
     // Compare only alphanumeric characters to match "LC_ALL=C sort -d" so the
     // generated lists keep the same order without relying on GNU coreutils.
