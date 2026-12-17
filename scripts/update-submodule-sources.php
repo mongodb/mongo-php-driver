@@ -15,7 +15,8 @@ $vars = [
     'PHP_MONGODB_MONGOCRYPT_OS_WIN_SOURCES' => 'src/libmongocrypt/src/os_win',
     'PHP_MONGODB_MONGOCRYPT_UNICODE_SOURCES' => 'src/libmongocrypt/src/unicode',
     'PHP_MONGODB_MONGOCRYPT_KMS_MESSAGE_SOURCES' => 'src/libmongocrypt/kms-message/src',
-    // mc-mlib contains no C sources compiled by the driver, so it is not listed
+    // mc-mlib contains headers and colocated unit test files (*.test.c) that
+    // are not compiled by the driver, so it is not listed
 ];
 
 $patterns = [];
@@ -30,6 +31,13 @@ foreach ($vars as $var => $path) {
     if ($files === false) {
         $files = [];
     }
+
+    // Co-located unit test files may live alongside library sources in the
+    // submodules, so exclude them to avoid compiling test code into the
+    // extension.
+    $files = array_filter($files, static function (string $file): bool {
+        return !str_ends_with($file, '.test.c');
+    });
 
     // Keep only the file names (drop the directory prefix) and sort them.
     // Compare only alphanumeric characters to match "LC_ALL=C sort -d" so the
