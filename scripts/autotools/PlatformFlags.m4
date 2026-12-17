@@ -15,7 +15,6 @@ fi
 
 AS_IF([test "$os_darwin" = "yes"],[
     dnl Non-POSIX extensions are required by `_SC_NPROCESSORS_ONLN`.
-    dnl https://opensource.apple.com/source/Libc/Libc-1439.40.11/gen/compat.5.auto.html
     CPPFLAGS="$CPPFLAGS -D_DARWIN_C_SOURCE"
     PHP_MONGODB_BUNDLED_CFLAGS="$PHP_MONGODB_BUNDLED_CFLAGS -D_DARWIN_C_SOURCE"
 ])
