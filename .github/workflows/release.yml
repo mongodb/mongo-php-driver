@@ -200,10 +200,13 @@ jobs:
           if [[ "${{ inputs.version }}" =~ (alpha|beta|RC) ]]; then
             PRERELEASE="--prerelease --latest=false"
           fi
-          echo "RELEASE_URL=$(gh release create ${{ inputs.version }} ${PRERELEASE} --target ${{ env.RELEASE_BRANCH }} --title "${{ inputs.version }}" --generate-notes --notes-file release-message --draft)" >> "$GITHUB_ENV"
+          RELEASE_URL=$(gh release create ${{ inputs.version }} ${PRERELEASE} --target ${{ env.RELEASE_BRANCH }} --title "${{ inputs.version }}" --generate-notes --notes-file release-message --draft)
+          RELEASE_URL=${RELEASE_URL//mongo-php-driver/mongo-php%2Ddriver}
+          echo "RELEASE_URL=$RELEASE_URL" >> "$GITHUB_ENV"
 
       - name: "Set summary"
         run: |
           echo '🚀 Created tag and drafted release for version [${{ inputs.version }}](${{ env.RELEASE_URL }})' >> $GITHUB_STEP_SUMMARY
+          echo '🔗 After publishing: [${{ inputs.version }}](https://github.com/mongodb/mongo-php%2Ddriver/releases/tag/${{ inputs.version }})' >> $GITHUB_STEP_SUMMARY
           echo '✍️ You may now update the release notes and publish the release when ready' >> $GITHUB_STEP_SUMMARY
           echo '🏷️ Once published, mark the version as released in [Jira](https://jira.mongodb.org/plugins/servlet/project-config/PHPC/versions)' >> $GITHUB_STEP_SUMMARY

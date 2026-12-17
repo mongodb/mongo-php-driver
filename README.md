@@ -20,7 +20,7 @@ languages.
 ## Documentation
 
  - https://www.php.net/mongodb
- - https://www.mongodb.com/docs/drivers/php-drivers/
+ - https://www.mongodb.com/docs/languages/php/
 
 ## Installation
 
@@ -128,13 +128,13 @@ project in MongoDB's Jira. Library-related issues should be reported in the
 project.
 
 For general questions and support requests, please use one of MongoDB's
-[Technical Support](https://docs.mongodb.com/manual/support/) channels.
+[Technical Support](https://www.mongodb.com/docs/manual/support/) channels.
 
 ### Security Vulnerabilities
 
 If you've identified a security vulnerability in a driver or any other MongoDB
 project, please report it according to the instructions in
-[Create a Vulnerability Report](https://docs.mongodb.org/manual/tutorial/create-a-vulnerability-report).
+[Create a Vulnerability Report](https://www.mongodb.com/docs/manual/tutorial/create-a-vulnerability-report/).
 
 ## Development
 

@@ -105,7 +105,7 @@ When bumping the bundled `src/libmongocrypt` submodule, update all of the follow
 
 ### Test Format (PHPT)
 
-Tests use [PHP's PHPT format](https://qa.php.net/phpt_details.php). Typical structure:
+Tests use [PHP's PHPT format](https://php.github.io/php-src/miscellaneous/writing-tests.html). Typical structure:
 
 ```
 --TEST--

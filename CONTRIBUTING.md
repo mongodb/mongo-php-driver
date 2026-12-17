@@ -102,8 +102,8 @@ make test TESTS=tests/<path-to-test-file>.phpt
 The extension's test use the PHPT format from PHP internals. This format is
 documented in the following links:
 
- * [Introduction to PHPT Files](https://qa.php.net/write-test.php)
- * [PHPT - Test File Layout](https://qa.php.net/phpt_details.php)
+ * [Introduction to PHPT Files](https://php.github.io/php-src/miscellaneous/writing-tests.html)
+ * [PHPT - Test File Layout](https://php.github.io/php-src/miscellaneous/writing-tests.html)
 
 Generally, most tests will be based on the following template:
 
@@ -134,7 +134,7 @@ should not include the file. When it doubt, keep it simple.
 ### Best Practices for `SKIPIF`
 
 The [`skipif.php`](tests/utils/skipif.php) file defines various helper functions
-for use within a test's [`SKIPIF`](https://qa.php.net/phpt_details.php#skipif_section)
+for use within a test's [`SKIPIF`](https://php.github.io/php-src/miscellaneous/writing-tests.html#skipif-phpt)
 section. When multiple functions are used in a single `SKIPIF` section, they
 should be logically ordered:
 
@@ -171,7 +171,7 @@ The test suite references the following environment variables:
 
  * `MONGODB_DATABASE`: Default database to use in tests. Defaults to `phongo`.
  * `MONGO_ORCHESTRATION_URI`: API endpoint for
-   [Mongo Orchestration](https://github.com/10gen/mongo-orchestration). Defaults
+   [Mongo Orchestration](https://github.com/mongodb-labs/mongo-orchestration). Defaults
    to `http://localhost:8889/v1`. This is only used by a few tests that start
    temporary servers, and those tests will be skipped if Mongo Orchestration is
    inaccessible.
@@ -201,7 +201,7 @@ The following environment variables are used for [CSFLE testing](https://github.
 
 ### Mongo Orchestration
 
-[Mongo Orchestration](https://github.com/10gen/mongo-orchestration) is an HTTP
+[Mongo Orchestration](https://github.com/mongodb-labs/mongo-orchestration) is an HTTP
 server that provides a REST API for managing MongoDB servers and clusters.
 Evergreen CI and GitHub Actions use configurations provided by the
 [drivers-evergreen-tools](https://github.com/mongodb-labs/drivers-evergreen-tools)
