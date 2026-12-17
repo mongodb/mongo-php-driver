@@ -13,7 +13,8 @@ $vars = [
     'PHP_MONGODB_MONGOCRYPT_OS_POSIX_SOURCES' => 'src/libmongocrypt/src/os_posix',
     'PHP_MONGODB_MONGOCRYPT_OS_WIN_SOURCES' => 'src/libmongocrypt/src/os_win',
     'PHP_MONGODB_MONGOCRYPT_KMS_MESSAGE_SOURCES' => 'src/libmongocrypt/kms-message/src',
-    // Note: src/libmongocrypt/src/mlib does not contain source files (as of libmongocrypt 1.3.2)
+    // Note: src/libmongocrypt/src/mlib contains headers and colocated unit
+    // test files (*.test.c) that are not compiled by the driver, so it is not listed
 ];
 
 $patterns = [];
