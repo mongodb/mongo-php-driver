@@ -57,10 +57,10 @@
           - ".ocsp .5.0"
 
   # Test versions < 5.0
-  - name: test-rhel80-php-%phpVersion%
+  - name: test-rhel8-php-%phpVersion%
     tags: ["test", "rhel", "x64", "php%phpVersion%", "pr", "tag"]
-    display_name: "Test: RHEL 8.0, PHP %phpVersion%"
-    run_on: rhel80-small
+    display_name: "Test: RHEL 8, PHP %phpVersion%"
+    run_on: rhel8-latest-small
     expansions:
       FETCH_BUILD_VARIANT: "build-rhel8"
       FETCH_BUILD_TASK: "build-php-%phpVersion%"
