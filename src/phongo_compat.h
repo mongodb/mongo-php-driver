@@ -82,13 +82,7 @@
 #define ADD_ASSOC_ZVAL(_zv, _key, _value) add_assoc_zval(_zv, _key, _value);
 #define ADD_ASSOC_NULL_EX(_zv, _key) add_assoc_null_ex(_zv, ZEND_STRL(_key));
 #define ADD_ASSOC_BOOL_EX(_zv, _key, _value) add_assoc_bool_ex(_zv, ZEND_STRL(_key), _value);
-#define ZVAL_INT64_STRING(_zv, _value)                              \
-	do {                                                            \
-		char tmp[24];                                               \
-		int  tmp_len;                                               \
-		tmp_len = snprintf(tmp, sizeof(tmp), "%" PRId64, (_value)); \
-		ZVAL_STRINGL((_zv), tmp, tmp_len);                          \
-	} while (0)
+#define ZVAL_INT64_STRING(_zv, _value) ZVAL_STR((_zv), zend_i64_to_str(_value))
 #define ADD_ASSOC_INT64_AS_STRING(_zv, _key, _value) \
 	do {                                             \
 		zval z_int;                                  \
