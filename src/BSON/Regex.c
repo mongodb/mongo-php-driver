@@ -179,14 +179,21 @@ static PHP_METHOD(MongoDB_BSON_Regex, __toString)
 {
 	PHONGO_INTERN_FROM_THIS(regex);
 
-	char* regex;
-	int   regex_len;
-
 	PHONGO_PARSE_PARAMETERS_NONE();
 
-	regex_len = spprintf(&regex, 0, "/%s/%s", intern->pattern, intern->flags);
-	RETVAL_STRINGL(regex, regex_len);
-	efree(regex);
+	if (UNEXPECTED(intern->pattern_len > ZSTR_MAX_LEN - intern->flags_len - 2)) {
+		zend_error_noreturn(E_ERROR, "Regex string is too long");
+	}
+
+	zend_string* regex = zend_string_alloc(intern->pattern_len + intern->flags_len + 2, false);
+	char*        str   = ZSTR_VAL(regex);
+
+	str[0] = '/';
+	memcpy(str + 1, intern->pattern, intern->pattern_len);
+	str[intern->pattern_len + 1] = '/';
+	memcpy(str + intern->pattern_len + 2, intern->flags, intern->flags_len + 1);
+
+	RETURN_STR(regex);
 }
 
 static PHP_METHOD(MongoDB_BSON_Regex, jsonSerialize)
