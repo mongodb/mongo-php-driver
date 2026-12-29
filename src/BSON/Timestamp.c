@@ -90,10 +90,6 @@ static HashTable* phongo_timestamp_get_properties_hash(zend_object* object, bool
 	PHONGO_INTERN_FROM_Z_OBJ(timestamp, object);
 
 	HashTable* props;
-	char       s_increment[24];
-	char       s_timestamp[24];
-	int        s_increment_len;
-	int        s_timestamp_len;
 
 	PHONGO_GET_PROPERTY_HASH_INIT_PROPS(is_temp, intern, props, 2);
 
@@ -101,16 +97,13 @@ static HashTable* phongo_timestamp_get_properties_hash(zend_object* object, bool
 		return props;
 	}
 
-	s_increment_len = snprintf(s_increment, sizeof(s_increment), "%" PRIu32, intern->increment);
-	s_timestamp_len = snprintf(s_timestamp, sizeof(s_timestamp), "%" PRIu32, intern->timestamp);
-
 	{
 		zval increment, timestamp;
 
-		ZVAL_STRINGL(&increment, s_increment, s_increment_len);
+		ZVAL_STR(&increment, zend_ulong_to_str(intern->increment));
 		zend_hash_str_update(props, "increment", sizeof("increment") - 1, &increment);
 
-		ZVAL_STRINGL(&timestamp, s_timestamp, s_timestamp_len);
+		ZVAL_STR(&timestamp, zend_ulong_to_str(intern->timestamp));
 		zend_hash_str_update(props, "timestamp", sizeof("timestamp") - 1, &timestamp);
 	}
 
@@ -194,14 +187,21 @@ static PHP_METHOD(MongoDB_BSON_Timestamp, __toString)
 {
 	PHONGO_INTERN_FROM_THIS(timestamp);
 
-	char* retval;
-	int   retval_len;
+	char buffer[sizeof("[4294967295:4294967295]")];
 
 	PHONGO_PARSE_PARAMETERS_NONE();
 
-	retval_len = spprintf(&retval, 0, "[%" PRIu32 ":%" PRIu32 "]", intern->increment, intern->timestamp);
-	RETVAL_STRINGL(retval, retval_len);
-	efree(retval);
+	/* Write backwards, replacing the two NUL terminators with the delimiters. */
+	char* end       = buffer + sizeof(buffer) - 2;
+	char* timestamp = zend_print_ulong_to_buf(end, intern->timestamp);
+	char* increment = zend_print_ulong_to_buf(timestamp - 1, intern->increment);
+	char* start     = increment - 1;
+
+	*start        = '[';
+	timestamp[-1] = ':';
+	*end          = ']';
+
+	RETURN_STRINGL(start, end - start + 1);
 }
 
 static PHP_METHOD(MongoDB_BSON_Timestamp, jsonSerialize)
